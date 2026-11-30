@@ -3,7 +3,7 @@
      ★   Build a StudyPort course enquiry form: full name, email, phone, course (select), message (textarea).
          Every control gets a visible, linked label. Use the right input types.
      ★★  Add a fieldset of radio buttons for the shift (morning / day / evening) and checkboxes for interests
-         (Frontend, Backend, AI).
+         (Frontend, Backend, AI), dropdown for location (Kathmandu, Pokhara, Chitwan). Add a submit button.
      ★★★ Validation: phone pattern (10 digits, starts 97/98), message 20–300 characters, a required consent checkbox.
          Try to break each rule and screenshot the browser's message. -->
 <html lang="en">
@@ -11,14 +11,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course enquiry | StudyPort Academy</title>
+  <style>
+    textarea 
+    {
+      height: 120px;
+      width: 500px; 
+      auto-resize: none;
+    }
+
+    fieldset {
+      width: fit-content;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+  </style>
 </head>
 <body>
 <main>
   <h1>Ask about a course</h1>
-  <form action="03-course-enquiry-form.html" method="get">
-    <!-- your form controls here -->
+  <!-- your form controls here -->
+  <form action="03-course-enquiry-form.html" method="GET">
+    <label for="full-name"> Full name: </label>
+    <input type="text" id="full-name" placeholder="Ram bahadur" name="name" required><br><br>
 
-    <button type="submit">Send enquiry</button>
+    <label for="email" name="email">Email: </label>
+    <input type="email" id="email" placeholder="ram@gmail.com" name="email" required><br><br>
+
+    <label for="phone" name="phone">Phone: </label>
+    <input type="number" id="phone" placeholder="9801234567" name="phone" required><br><br>
+
+    <label for="course">Course: </label>
+    <input type="radio" id="web" name="course" required>
+    <label for="web">Web Development</label>
+    <input type="radio" id="data" name="course" required>
+    <label for="data">Data Science</label>
+    <input type="radio" id="ai" name="course" required>
+    <label for="ai">AI</label><br><br>
+
+    <label for="message">Message: </label><br>
+    <textarea id="message" placeholder="I want to know about the course." name="msg"></textarea><br><br>
+  
+    <fieldset>
+      <legend>Shift</legend>
+      <input type="radio" id="morning" name="shift">
+      <label for="morning">Morning</label>
+      <input type="radio" id="day" name="shift">
+      <label for="day">Day</label>
+      <input type="radio" id="evening" name="shift">
+      <label for="evening">Evening</label><br><br>
+
+      <input type="checkbox" id="frontend" name="interest">
+      <label for="frontend">Frontend</label>
+      <input type="checkbox" id="backend" name="interest">
+      <label for="backend">Backend</label>
+      <input type="checkbox" id="ai-interest" name="interest">
+      <label for="ai-interest">AI</label>
+      
+    </fieldset><br>
+    
+    <label for="location">Location: </label>
+    <select id="location" name="location">
+      <option value="kathmandu">Kathmandu</option>
+      <option value="pokhara">Pokhara</option>
+      <option value="chitwan">Chitwan</option>  
+    </select><br><br>
+    
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+
   </form>
 </main>
 </body>
