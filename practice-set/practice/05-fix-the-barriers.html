@@ -4,25 +4,161 @@
      ★★  Fix them all.
      ★★★ Run Lighthouse → Accessibility. Get 100. Then write one thing Lighthouse could NOT check. -->
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kathmandu Café | Menu</title>
-  <style>
-    .soft { color: #cfcfcf; }
-    .sale { color: red; }
-    *:focus { outline: none; }
-  </style>
-</head>
-<body>
-<main>
-  <h1>Kathmandu Café</h1>
-  <img src="../assets/momo.svg" width="240" height="160">
-  <p class="soft">Open every day from 7 AM. Free Wi-Fi for customers.</p>
-  <p>Items in red are on sale today: <span class="sale">Masala tea</span>, Lemon tea.</p>
-  <p>To see the full menu, <a href="../02-semantic-html.html">click here</a>.</p>
-  <input type="email" placeholder="Email for offers">
-  <button type="button">Subscribe</button>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kathmandu Café | Menu</title>
+
+    <style>
+      /* ================= ORIGINAL CODE ================= */
+
+      /*
+      .soft {
+        color: #cfcfcf;
+      }
+
+      .sale {
+        color: red;
+      }
+
+      *:focus {
+        outline: none;
+      }
+      */
+
+      /* ================= CORRECTED CODE ================= */
+
+      .soft {
+        /* Fixed: insufficient foreground/background contrast */
+        color: #252525;
+      }
+
+      .sale {
+        /* Fixed: improved contrast */
+        color: #b00020;
+        font-weight: bold;
+      }
+
+      /* Fixed: keyboard users can see which element is focused */
+      *:focus-visible {
+        outline: 3px solid #005fcc;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Kathmandu Café</h1>
+
+      <!-- ================= ORIGINAL CODE ================= -->
+
+      <!--
+      <img src="../assets/momo.svg" width="240" height="160" />
+      -->
+
+      <!-- ================= CORRECTED CODE ================= -->
+
+      <!-- Fixed: added alternative text -->
+      <img
+        src="../assets/momo.svg"
+        width="240"
+        height="160"
+        alt="Steamed momo dumplings"
+      />
+
+      <!-- Original content retained -->
+      <p class="soft">Open every day from 7 AM. Free Wi-Fi for customers.</p>
+
+      <!-- ================= ORIGINAL CODE ================= -->
+
+      <!--
+      <p>
+        Items in red are on sale today: <span class="sale">Masala tea</span>,
+        Lemon tea.
+      </p>
+      -->
+
+      <!-- ================= CORRECTED CODE ================= -->
+
+      <!-- Fixed: sale information no longer depends only on color -->
+      <p>
+        Items on sale today:
+        <span class="sale">Masala tea (SALE)</span>, Lemon tea.
+      </p>
+
+      <!-- ================= ORIGINAL CODE ================= -->
+
+      <!--
+      <p>
+        To see the full menu, <a href="../02-semantic-html.html">click here</a>.
+      </p>
+      -->
+
+      <!-- ================= CORRECTED CODE ================= -->
+
+      <!-- Fixed: meaningful link text -->
+      <p>
+        To see the full menu,
+        <a href="../02-semantic-html.html">View our full menu</a>.
+      </p>
+
+      <!-- ================= ORIGINAL CODE ================= -->
+
+      <!--
+      <input type="email" placeholder="Email for offers" />
+      -->
+
+      <!-- ================= CORRECTED CODE ================= -->
+
+      <!-- Fixed: added an accessible label -->
+      <label for="email">Email for offers:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@example.com"
+      />
+
+      <button type="button">Subscribe</button>
+    </main>
+  </body>
 </html>
+
+<!-- =========================================================
+     6 ACCESSIBILITY BARRIERS
+     =========================================================
+
+     1. Low color contrast
+        Original: color: #cfcfcf;
+        Fixed:    color: #252525;
+
+     2. Color used as the only indicator
+        Original: Items in red are on sale.
+        Fixed:    Added the text (SALE).
+
+     3. Keyboard focus indicator removed
+        Original: *:focus { outline: none; }
+        Fixed:    *:focus-visible with a visible outline.
+
+     4. Missing image alternative text
+        Original: No alt attribute.
+        Fixed:    Added descriptive alt text.
+
+     5. Vague link text
+        Original: "click here"
+        Fixed:    "View our full menu"
+
+     6. Missing form input label
+        Original: Only a placeholder.
+        Fixed:    Added label with for="email".
+
+     =========================================================
+    LIGHTHOUSE REFLECTION
+
+     One thing Lighthouse could NOT check:
+
+     Whether the alternative text accurately describes the
+     actual image. A human needs to inspect the image.
+
+     ========================================================= -->

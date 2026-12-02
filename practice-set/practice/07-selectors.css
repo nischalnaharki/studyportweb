@@ -2,3 +2,33 @@
    ★   Make every h2 dark blue and every .price green (classes/type selectors).
    ★★  Zebra-stripe the .menu items. Give links a different colour on :hover AND :focus-visible.
    ★★★ Using ONLY selectors (no new classes in the HTML), make the LAST menu item bold. */
+
+h2 {
+  color: darkblue;
+}
+
+.price {
+  color: green;
+}
+
+.menu li:nth-child(odd) {
+  background-color: #c1c8c1;
+  width: 150px;
+}
+
+.menu li:nth-child(even) {
+  background-color: #e0e5e0;
+  width: 150px;
+}
+
+.menu li:hover {
+  color: red;
+}
+
+a:focus-visible {
+  color: rgb(0, 255, 60);
+}
+
+.menu li:last-child {
+  font-weight: bold;
+}
