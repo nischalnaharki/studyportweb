@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cards</title>
+    <link rel="stylesheet" href="cards.css" />
+
+    <style>
+      /* Apply border-box to all elements */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #f0f0f0;
+        font-family: Arial, sans-serif;
+      }
+
+      .card-heading {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 2em;
+        color: #333;
+      }
+
+      .heading {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 2em;
+        color: #333;
+      }
+
+      .card-container {
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 20px;
+        width: 250px;
+        min-height: 350px;
+        text-align: center;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-title {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+
+      .card-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #3b6088;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 class="heading">Pricing Model</h1>
+    <h2 class="card-heading">Choose the plan that fits your needs</h2>
+
+    <div class="card-container">
+      <!-- Basic Card -->
+      <div class="card">
+        <h2 class="card-title">Basic</h2>
+        <p>$10/month</p>
+        <ul>
+          <li>Feature 1</li>
+          <li>Feature 2</li>
+          <li>Feature 3</li>
+        </ul>
+        <a href="signup.html" class="card-button">Sign Up</a>
+      </div>
+
+      <!-- Standard Card -->
+      <div class="card">
+        <h2 class="card-title">Standard</h2>
+        <p>$20/month</p>
+        <ul>
+          <li>Feature 1</li>
+          <li>Feature 2</li>
+          <li>Feature 3</li>
+          <li>Feature 4</li>
+        </ul>
+        <a href="signup.html" class="card-button">Sign Up</a>
+      </div>
+
+      <!-- Premium Card -->
+      <div class="card">
+        <h2 class="card-title">Premium</h2>
+        <p>$30/month</p>
+        <ul>
+          <li>Feature 1</li>
+          <li>Feature 2</li>
+          <li>Feature 3</li>
+          <li>Feature 4</li>
+          <li>Feature 5</li>
+        </ul>
+        <a href="signup.html" class="card-button">Sign Up</a>
+      </div>
+    </div>
+    <!-- Closing card-container -->
+  </body>
+</html>
