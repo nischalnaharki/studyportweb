@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Border Box</title>
+    <style>
+      .box0 {
+        box-sizing: content-box;
+        /* try increasing the width */
+        width: 600px;
+        height: 150px;
+        background-color: red;
+      }
+      .box1 {
+        box-sizing: border-box;
+        /* try increasing the width */
+        padding: 100px;
+        width: 600px;
+        height: 50px;
+        background-color: blue;
+      }
+      h1 {
+        color: white;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box0">
+      <h1>Content Box</h1>
+    </div>
+    <div class="box1">
+      <h1>Border Box</h1>
+    </div>
+  </body>
+</html>
