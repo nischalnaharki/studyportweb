@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #2f85c8;
+        font-family: Arial, sans-serif;
+      }
+
+      header {
+        height: 55px;
+        padding: 0 15px;
+        background-color: #294f9f;
+        border-bottom: 1px solid #0572de;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      #header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 30%;
+      }
+
+      #logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #ff0808;
+        color: white;
+        font-size: 38px;
+        font-weight: bold;
+        line-height: 47px;
+        text-align: center;
+      }
+
+      #search {
+        width: 220px;
+        padding: 12px;
+        border: none;
+        border-radius: 25px;
+        outline: none;
+        background-color: #1165ba;
+        color: white;
+        font-size: 14px;
+      }
+
+      #search::placeholder {
+        color: #ffffff;
+      }
+      #nav {
+        height: 55px;
+        display: flex;
+        align-items: stretch;
+        flex: 1;
+        justify-content: center;
+      }
+
+      #nav ul {
+        width: 100%;
+        max-width: 700px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        justify-content: space-around;
+      }
+
+      #nav li {
+        width: 20%;
+        text-align: center;
+      }
+
+      #nav a {
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 26px;
+        text-decoration: none;
+      }
+
+      #nav a:hover {
+        background-color: #0a69c8;
+        border-radius: 8px;
+      }
+
+      #nav .active {
+        color: #ff4608;
+        border-bottom: 3px solid #ff082d;
+      }
+
+      #header-right {
+        width: 30%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      #header-right ul {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      #header-right li {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #0080ff;
+        color: #e4e6eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      @media (max-width: 700px) {
+        #header-left,
+        #header-right {
+          width: auto;
+        }
+
+        #search {
+          display: none;
+        }
+
+        #header-right li {
+          display: none;
+        }
+
+        #nav a {
+          font-size: 22px;
+        }
+      }
+      main {
+        display: flex;
+        justify-content: space-between;
+        min-height: calc(100vh - 55px);
+      }
+      #left,
+      #center {
+        width: 30%;
+        padding: 20px;
+        margin: 10px;
+        background-color: #35a7e4;
+        color: white;
+        border-radius: 8px;
+      }
+      #left {
+        flex: 1;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #center {
+        flex: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #upload,
+      #posts {
+        width: 100%;
+        max-width: 700px;
+        box-sizing: border-box;
+      }
+      #left-list {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        list-style: none;
+        padding: 0;
+      }
+      #left-list li {
+        padding: 10px;
+        border-bottom: 2px solid #ffffff;
+      }
+      #left-list li:hover {
+        background-color: #0a69c8;
+        border-radius: 8px;
+      }
+      #pfp {
+        font-size: 40px;
+      }
+      #upload {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background-color: #1165ba;
+        border-radius: 8px;
+        min-height: 50px;
+        box-sizing: border-box;
+      }
+      #upload li {
+        margin: 10px;
+        padding: 1px;
+        flex-shrink: 0;
+      }
+      #pfp {
+        margin: 0;
+      }
+      #post-input {
+        flex: 1;
+        min-width: 0;
+        padding: 10px;
+        border: none;
+        border-radius: 25px;
+        outline: none;
+        background-color: #2f85c8;
+        color: white;
+      }
+      #post-input::placeholder {
+        color: #ffffff;
+      }
+      #upload li {
+        list-style: none;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      #posts {
+        margin-top: 20px;
+      }
+      #post1 {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+        background-color: #1156ba;
+        color: white;
+        border-radius: 8px;
+      }
+      #post-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #frdpfp {
+        margin: 0;
+        font-size: 30px;
+      }
+      #post-details p {
+        margin: 0;
+      }
+      #post-time {
+        color: rgb(153, 150, 150);
+        font-size: 12px;
+      }
+      #post-image {
+        width: 60%;
+        border-radius: 8px;
+        margin: 10px;
+        paddig: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="header-left">
+        <img id="logo" src="logo.png" alt="My Logo" />
+        <input id="search" type="text" placeholder="🔍 Search Mybook" />
+      </div>
+
+      <nav id="nav">
+        <ul>
+          <li><a class="active" href="#" title="Home">⌂</a></li>
+          <li><a href="#" title="Reels">▣</a></li>
+          <li><a href="#" title="Friends">♙</a></li>
+        </ul>
+      </nav>
+
+      <div id="header-right">
+        <ul>
+          <li title="Menu">▦</li>
+          <li title="Messages">●</li>
+          <li title="Notifications">♟</li>
+          <li title="Profile">🙂</li>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <div id="left">
+        <h2>Left Sidebar</h2>
+        <ul id="left-list">
+          <li>🙂 Ram Thapa</li>
+          <li>🤖 Meta AI</li>
+          <li>👥 Friends</li>
+          <li>🏪 Marketplace</li>
+          <li>📸 Memories</li>
+          <li>💾 Saveds</li>
+        </ul>
+      </div>
+      <div id="center">
+        <div id="upload">
+          <p id="pfp">👱</p>
+          <input
+            id="post-input"
+            type="text"
+            placeholder="What's on your mind?"
+          />
+          <li id="live" title="live">🎥</li>
+          <li id="photo-video" title="photo/video">📸</li>
+          <li id="feeling-activity" title="feeling/activity">😊</li>
+        </div>
+        <div id="posts">
+          <div id="post1">
+            <div id="post-header">
+              <p id="frdpfp">😃</p>
+              <div id="post-details">
+                <p id="frdname">Shyam Thapa is with John Doe</p>
+                <p id="post-time">06-15 at 2:30 PM</p>
+              </div>
+            </div>
+            <p id="post-content">Just had a great day at the park!</p>
+            <img
+              id="post-image"
+              src="https://shorturl.at/f7BYN"
+              alt="Post 1 Image"
+            />
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
