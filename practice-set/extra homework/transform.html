@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>shape</title>
+    <style>
+      .rectangle {
+        width: 100px;
+        height: 100px;
+        background-color: blue;
+      }
+
+      .changeinx:hover .rectangle {
+        transform: translateX(100px);
+        border-radius: 50%;
+
+        transition-duration: 1s;
+        transition-property: all;
+        transition-delay: 0.5s;
+        transition-timing-function: ease-in-out;
+      }
+
+      .circle {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+        border-radius: 50%;
+      }
+
+      .circle:hover {
+        border-radius: 0%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="changeinx">
+      <div class="rectangle"></div>
+    </div>
+    <br />
+    <div class="circle"></div>
+  </body>
+</html>
