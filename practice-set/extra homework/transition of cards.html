@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compare Studyport plans and find the right fit for you."
+    />
+    <title>Plans | Studyport</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        color: #17243b;
+        background: #f4f7fc;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 72px 24px;
+        background:
+          radial-gradient(
+            ellipse at 50% 0,
+            rgba(102, 137, 255, 0.13),
+            transparent 38rem
+          ),
+          #f4f7fc;
+      }
+
+      .page {
+        width: min(100%, 1080px);
+        margin: 0 auto;
+      }
+
+      .intro {
+        margin-bottom: 48px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #536fca;
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        letter-spacing: -0.055em;
+      }
+
+      .subtitle {
+        max-width: 540px;
+        margin: 16px auto 0;
+        color: #64728a;
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 20px;
+      }
+
+      .plan {
+        display: flex;
+        flex-direction: column;
+        min-height: 310px;
+        padding: 30px;
+        border: 1px solid #e1e7f1;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 12px 32px rgba(35, 52, 91, 0.07);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease;
+      }
+
+      .plan:hover {
+        transform: translateY(-8px);
+        border-color: #b7c5f3;
+        box-shadow: 0 22px 44px rgba(35, 52, 91, 0.14);
+      }
+
+      .plan--featured {
+        border-color: #8196e5;
+        background: linear-gradient(155deg, #fff 45%, #f0f3ff);
+        box-shadow: 0 16px 38px rgba(67, 91, 174, 0.13);
+      }
+
+      .plan h2 {
+        margin: 0 0 18px;
+        color: #25375b;
+        font-size: 1.2rem;
+      }
+
+      .price {
+        margin: 0 0 20px;
+        color: #536fca;
+        font-size: 2rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+      }
+
+      .price span {
+        color: #78849a;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .description {
+        margin: 0;
+        color: #64728a;
+        line-height: 1.75;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 52px 20px;
+        }
+
+        .plans {
+          grid-template-columns: 1fr;
+          max-width: 520px;
+          margin: 0 auto;
+        }
+
+        .plan {
+          min-height: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">Plans</p>
+        <h1>Find your fit</h1>
+        <p class="subtitle">
+          Straightforward plans to support you at every stage. Choose the level
+          that works for you.
+        </p>
+      </header>
+
+      <section class="plans" aria-label="Available plans">
+        <article class="plan">
+          <h2>Basic</h2>
+          <p class="price">Rs. 1,000 <span>/ month</span></p>
+          <p class="description">
+            Essential features for individuals who are just getting started.
+          </p>
+        </article>
+
+        <article class="plan plan--featured">
+          <h2>Standard</h2>
+          <p class="price">Rs. 2,000 <span>/ month</span></p>
+          <p class="description">
+            A balanced set of features for small businesses and teams.
+          </p>
+        </article>
+
+        <article class="plan">
+          <h2>Advanced</h2>
+          <p class="price">Rs. 3,000 <span>/ month</span></p>
+          <p class="description">
+            A broader set of features for larger businesses and organizations.
+          </p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
