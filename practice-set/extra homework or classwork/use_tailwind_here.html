@@ -6,10 +6,30 @@
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
-  <body>
-    <div class="flex gap-2">
-      <h1>Hello, Tailwind CSS!</h1>
-      <h2>Welcome to Tailwind CSS</h2>
+  <body class="bg-gray-600">
+    <header
+      class="flex items-center justify-between p-6 min-h-20 bg-gray-800 text-white"
+    >
+      <!-- Left section -->
+      <div class="header-left flex items-center gap-4">
+        <div class="w-12 h-12 bg-red-800 rounded-full"></div>
+        <div>Logo</div>
+      </div>
+
+      <!-- Right section -->
+      <div class="header-right flex items-center gap-6">
+        <div>Home</div>
+        <div>About</div>
+        <div>Contact</div>
+      </div>
+    </header>
+    <div class="flex gap-2 items-center justify-center min-h-screen">
+      <h1 class="bg-blue-500 text-white p-4 hover:bg-blue-600 cursor-pointer">
+        Login
+      </h1>
+      <h2 class="bg-red-500 text-white p-4 hover:bg-red-600 cursor-pointer">
+        Register
+      </h2>
     </div>
   </body>
 </html>
