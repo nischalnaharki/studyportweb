@@ -8,11 +8,11 @@
     </style>
   </head>
   <body>
-    <header class="flex justify-around p-4">
-        <a style="color: red;" href="#red">Red</a>
-        <a style="color: blue;" href="#blue">Blue</a>
-        <a style="color: green;" href="#green">Green</a>
-        <a style="color: yellow;" href="#yellow">Yellow</a>
+    <header class="flex sticky top-0 justify-around p-4 bg-gray-800">
+        <div class="hover:border-2 hover:border-red-500"><a class="text-white" href="#red">Red</a></div>
+        <div class="hover:border-2 hover:border-blue-500"><a class="text-white" href="#blue">Blue</a></div>
+        <div class="hover:border-2 hover:border-green-500"><a class="text-white" href="#green">Green</a></div>
+        <div class="hover:border-2 hover:border-yellow-500"><a class="text-white" href="#yellow">Yellow</a></div>
     </header>
     <div id="red" class="w-full h-100 bg-red-500"></div>
     <div id="blue" class="w-full h-100 bg-blue-500"></div>
